@@ -1,0 +1,6 @@
+{
+  "name": "LUNAHD (HubData)",
+  "description": "Internal merchant data management, multi-MID QRIS tracking, billing analytics, and backup hub for PT Luna Aplikasi Indonesia (LUNAPOS).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

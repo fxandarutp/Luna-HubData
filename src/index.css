@@ -1,0 +1,715 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-luna-50: #DFD8F3;
+  --color-luna-100: #EDE9FE;
+  --color-luna-200: #DDD6FE;
+  --color-luna-300: #C4B5FD;
+  --color-luna-500: #8B5CF6;
+  --color-luna-600: #7C3AED;
+  --color-luna-700: #6D28D9;
+  --color-luna-900: #4C1D95;
+  --color-luna-ink: #1E1B4B;
+  --color-luna-muted: #4C476B;
+}
+
+:root {
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+}
+
+@layer base {
+  html {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: #DFD8F3;
+    color: #1E1B4B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body,
+  #root {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: transparent;
+    color: #1E1B4B;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    transition-property: color, background-color, background, border-color, box-shadow, opacity, transform;
+    transition-duration: 240ms;
+    transition-timing-function: var(--ease-glass);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  tr {
+    transition: background-color 180ms var(--ease-glass), box-shadow 180ms var(--ease-glass);
+  }
+}
+
+/* Transparent canvas wrapper allowing fixed AmbientBackground orbs to shine through */
+.luna-canvas {
+  background-color: transparent;
+}
+
+/* Subtle frosted film grain texture for authentic Apple Liquid Glass feel */
+.glass-noise {
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Top-level purple-tinted Liquid Glass surface — backdrop-filter ONLY here */
+.glass-card,
+.glass-panel {
+  background: rgba(245, 240, 255, 0.38);
+  background-clip: padding-box;
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 30px rgba(76, 29, 149, 0.08);
+  transition:
+    box-shadow 280ms var(--ease-glass),
+    transform 280ms var(--ease-glass),
+    border-color 280ms var(--ease-glass),
+    background 280ms var(--ease-glass);
+}
+
+/* Floating glass sidebar shell */
+.glass-sidebar {
+  background: rgba(245, 240, 255, 0.42);
+  background-clip: padding-box;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 34px rgba(76, 29, 149, 0.09);
+}
+
+/* Hero KPI card with purple-tinted crystal sheen */
+.glass-hero-card {
+  background: rgba(245, 240, 255, 0.44);
+  background-clip: padding-box;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.52);
+  box-shadow: 0 8px 30px rgba(76, 29, 149, 0.09);
+  transition:
+    box-shadow 280ms var(--ease-glass),
+    transform 280ms var(--ease-glass),
+    border-color 280ms var(--ease-glass),
+    background 280ms var(--ease-glass);
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-2px);
+  background: rgba(245, 240, 255, 0.54);
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 12px 34px rgba(76, 29, 149, 0.12);
+}
+
+/* Higher-opacity frosted lavender crystal for portaled modals, popovers, drawers, and toasts */
+.glass-panel-solid {
+  background: rgba(247, 243, 255, 0.86);
+  background-clip: padding-box;
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 18px 44px rgba(76, 29, 149, 0.14);
+}
+
+/* Artifact-free inner inputs, dropdowns & controls (NO nested backdrop-filter) */
+.glass-input {
+  background: rgba(250, 248, 255, 0.55);
+  border: 1px solid rgba(88, 28, 135, 0.1);
+  color: #1E1B4B;
+}
+
+.glass-input:hover:not(:disabled):not(:focus) {
+  border-color: rgba(109, 40, 217, 0.22);
+  background: rgba(250, 248, 255, 0.75);
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(252, 250, 255, 0.9);
+  border-color: rgba(124, 58, 237, 0.55);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+}
+
+/* Soft, low-contrast global filter bar container (single backdrop-filter layer) */
+.glass-filter-bar {
+  background: rgba(245, 240, 255, 0.35);
+  background-clip: padding-box;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 24px rgba(76, 29, 149, 0.05);
+}
+
+/* Seamless, translucent filter inputs & selects (NO nested backdrop-filter) */
+.glass-filter-control {
+  background-color: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(88, 28, 135, 0.07);
+  color: rgba(46, 16, 101, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.glass-filter-control::placeholder {
+  color: rgba(59, 7, 100, 0.45);
+  font-weight: 400;
+}
+
+.glass-filter-control:hover:not(:disabled):not(:focus) {
+  background-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(88, 28, 135, 0.12);
+}
+
+.glass-filter-control:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-color: rgba(168, 85, 247, 0.32);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.2);
+}
+
+/* Soft purple-tinted chevron for native <select> filter controls */
+select.glass-filter-control {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='rgba(59,7,100,0.40)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.55rem center;
+  background-size: 0.85rem 0.85rem;
+  padding-right: 1.75rem;
+  cursor: pointer;
+}
+
+select.glass-filter-control option {
+  color: #1E1B4B;
+  background-color: #FAF8FF;
+}
+
+/* Soft field label above filter controls */
+.glass-filter-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(59, 7, 100, 0.55);
+  letter-spacing: 0.025em;
+  margin-bottom: 0.25rem;
+}
+
+/* Soft inactive filter pill / control chip (NO nested backdrop-filter) */
+.glass-filter-pill {
+  background-color: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(88, 28, 135, 0.07);
+  color: rgba(46, 16, 101, 0.72);
+}
+
+.glass-filter-pill:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.4);
+  border-color: rgba(88, 28, 135, 0.12);
+  color: #4C1D95;
+}
+
+/* Soft purple-tinted overlay backdrop for drawers & modals */
+.glass-drawer-backdrop {
+  background-color: rgba(30, 27, 75, 0.2);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Slide-over drawer purple-tinted frosted glass surface (single backdrop-filter) */
+.glass-drawer-surface {
+  background: linear-gradient(160deg, rgba(245, 240, 255, 0.78) 0%, rgba(235, 228, 250, 0.72) 100%);
+  background-clip: padding-box;
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border-left: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: -12px 0 40px rgba(76, 29, 149, 0.14);
+}
+
+/* Centered pop-up modal purple-tinted frosted glass surface (single backdrop-filter) */
+.glass-modal-surface {
+  background: linear-gradient(160deg, rgba(245, 240, 255, 0.8) 0%, rgba(235, 228, 250, 0.74) 100%);
+  background-clip: padding-box;
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 20px 48px rgba(76, 29, 149, 0.18);
+}
+
+/* Low-contrast translucent inputs inside drawers & modals (NO nested backdrop-filter) */
+.glass-drawer-input {
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(88, 28, 135, 0.08);
+  color: #2E1065;
+}
+
+.glass-drawer-input::placeholder {
+  color: rgba(59, 7, 100, 0.35);
+}
+
+.glass-drawer-input:hover:not(:disabled):not(:focus) {
+  background-color: rgba(255, 255, 255, 0.55);
+  border-color: rgba(88, 28, 135, 0.12);
+}
+
+.glass-drawer-input:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.65);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.15);
+}
+
+select.glass-drawer-input {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='rgba(59,7,100,0.40)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 0.9rem 0.9rem;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+select.glass-drawer-input option {
+  color: #1E1B4B;
+  background-color: #FAF8FF;
+}
+
+input[type='date'].glass-drawer-input::-webkit-calendar-picker-indicator {
+  opacity: 0.42;
+  filter: hue-rotate(230deg) saturate(1.8);
+  cursor: pointer;
+}
+
+input[type='date'].glass-drawer-input::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.72;
+}
+
+/* Glossy LUNA Purple active navigation pill */
+.glass-nav-active {
+  background: linear-gradient(135deg, #6D28D9 0%, #9333EA 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 20px rgba(109, 40, 217, 0.28);
+}
+
+/* Glossy LUNA Purple primary button */
+.glass-btn-primary {
+  background: linear-gradient(135deg, #6D28D9 0%, #9333EA 100%);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.26);
+}
+
+.glass-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5B21B6 0%, #7E22CE 100%);
+  box-shadow: 0 8px 24px rgba(109, 40, 217, 0.34);
+  transform: translateY(-1px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   LUNAHD Smooth Motion & Transition System
+   ========================================== */
+
+@keyframes lunaPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lunaPageEnterUp {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lunaPageExit {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.996);
+  }
+}
+
+@keyframes lunaPageRowNext {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lunaPageRowPrev {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lunaPageNumPop {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lunaPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lunaCardRise {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lunaFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lunaFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lunaDrawerIn {
+  from {
+    opacity: 0.72;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lunaDrawerOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+@keyframes lunaDrawerLeftIn {
+  from {
+    opacity: 0.75;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lunaDrawerLeftOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes lunaModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.955);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lunaModalOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.965);
+  }
+}
+
+@keyframes lunaToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lunaToastOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+}
+
+@keyframes lunaDropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lunaBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes lunaShimmer {
+  0% {
+    background-position: -220% 0;
+  }
+  100% {
+    background-position: 220% 0;
+  }
+}
+
+.anim-page-enter {
+  animation: lunaPageEnter 340ms var(--ease-glass) backwards;
+}
+
+.anim-page-enter-up {
+  animation: lunaPageEnterUp 320ms var(--ease-glass) backwards;
+}
+
+.anim-page-exit {
+  animation: lunaPageExit 130ms ease-in forwards;
+  pointer-events: none;
+}
+
+.anim-page-row-next > tr {
+  animation: lunaPageRowNext 280ms var(--ease-glass) backwards;
+}
+
+.anim-page-row-prev > tr {
+  animation: lunaPageRowPrev 280ms var(--ease-glass) backwards;
+}
+
+.anim-page-row-next > tr:nth-child(2),
+.anim-page-row-prev > tr:nth-child(2) {
+  animation-delay: 22ms;
+}
+
+.anim-page-row-next > tr:nth-child(3),
+.anim-page-row-prev > tr:nth-child(3) {
+  animation-delay: 44ms;
+}
+
+.anim-page-row-next > tr:nth-child(4),
+.anim-page-row-prev > tr:nth-child(4) {
+  animation-delay: 66ms;
+}
+
+.anim-page-row-next > tr:nth-child(5),
+.anim-page-row-prev > tr:nth-child(5) {
+  animation-delay: 88ms;
+}
+
+.anim-page-row-next > tr:nth-child(6),
+.anim-page-row-prev > tr:nth-child(6) {
+  animation-delay: 110ms;
+}
+
+.anim-page-row-next > tr:nth-child(7),
+.anim-page-row-prev > tr:nth-child(7) {
+  animation-delay: 132ms;
+}
+
+.anim-page-row-next > tr:nth-child(8),
+.anim-page-row-prev > tr:nth-child(8) {
+  animation-delay: 154ms;
+}
+
+.anim-page-row-next > tr:nth-child(9),
+.anim-page-row-prev > tr:nth-child(9) {
+  animation-delay: 176ms;
+}
+
+.anim-page-row-next > tr:nth-child(n + 10),
+.anim-page-row-prev > tr:nth-child(n + 10) {
+  animation-delay: 198ms;
+}
+
+.anim-page-num-pop {
+  display: inline-block;
+  animation: lunaPageNumPop 220ms var(--ease-spring) backwards;
+}
+
+.anim-panel-enter {
+  animation: lunaPanelEnter 260ms var(--ease-glass) backwards;
+}
+
+.anim-card-stagger {
+  animation: lunaCardRise 360ms var(--ease-glass) backwards;
+  animation-delay: calc(var(--stagger, 0) * 40ms);
+}
+
+.anim-backdrop-in {
+  animation: lunaFadeIn 220ms ease-out both;
+}
+
+.anim-backdrop-out {
+  animation: lunaFadeOut 200ms ease-in both;
+  pointer-events: none;
+}
+
+.anim-drawer-in {
+  animation: lunaDrawerIn 290ms var(--ease-glass) both;
+}
+
+.anim-drawer-out {
+  animation: lunaDrawerOut 220ms ease-in both;
+  pointer-events: none;
+}
+
+.anim-drawer-left-in {
+  animation: lunaDrawerLeftIn 280ms var(--ease-glass) both;
+}
+
+.anim-drawer-left-out {
+  animation: lunaDrawerLeftOut 220ms ease-in both;
+  pointer-events: none;
+}
+
+.anim-modal-in {
+  animation: lunaModalIn 260ms var(--ease-spring) both;
+}
+
+.anim-modal-out {
+  animation: lunaModalOut 180ms ease-in both;
+  pointer-events: none;
+}
+
+.anim-toast-in {
+  animation: lunaToastIn 300ms var(--ease-spring) both;
+}
+
+.anim-toast-out {
+  animation: lunaToastOut 200ms ease-in both;
+  pointer-events: none;
+}
+
+.anim-dropdown-in {
+  transform-origin: top center;
+  animation: lunaDropdownIn 190ms var(--ease-glass) both;
+}
+
+.anim-bar-grow {
+  transform-origin: left center;
+  animation: lunaBarGrow 520ms var(--ease-glass) both;
+}
+
+/* Pearl-lavender shimmer skeleton replacing jarring opacity pulse */
+.glass-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(237, 233, 254, 0.45) 0%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(237, 233, 254, 0.45) 100%
+  );
+  background-size: 220% 100%;
+  animation: lunaShimmer 1.45s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
